@@ -87,8 +87,8 @@ Proposed common ground: every series is forecast as a univariate series at its n
 
 Run a frozen model pool in zero-shot or pretrained mode across the corpus.
 
-- Foundation models: Chronos-2, TimesFM-2.5 and MOIRAI, provisionally. They carry no leakage flag on GIFT-Eval, but that flag does not cover other datasets, so every model–dataset pair needs its own overlap check. Chronos T5, TimesFM 1.0 and 2.0, and TinyTimeMixer R1 and R2 are excluded because they are flagged as leaking GIFT-Eval test data. The final list is frozen after a local smoke test.
-- Classical fallback: Seasonal Naive, ETS, ARIMA and Theta, plus Croston, SBA and TSB on demand series.
+- Foundation models: Timestral (28M / 209M), Chronos-2 (120M), TiRex-2-Zeroshot (82.5M), FlowState-r1.1 (18.5M) and TimesFM-2.5 (200M), provisionally. Together they span four architectural families (DHF patch-transformer, tokenised language model, xLSTM recurrent and state-space model) and sit on the zero-shot GIFT-Eval size–accuracy Pareto front. MOIRAI moves to reserve because Moirai-2.0 is not zero-shot on GIFT-Eval and carries fev-bench leakage flags (and Moirai-1.x is CC-BY-NC-4.0). Chronos T5, TimesFM 1.0 and 2.0, TinyTimeMixer R1 and R2, and Toto-2.0 remain excluded because of GIFT-Eval train/test overlap. Every retained model–dataset pair still undergoes its own external overlap check; the final list is frozen after a local smoke test.
+- Classical fallback: Seasonal Naive, AutoETS, AutoARIMA, AutoTheta and MSTL (for multi-seasonal energy series), plus Croston, SBA, TSB and ADIDA on demand series.
 - Record per-series error and a small set of static series features.
 
 Inference only. No fine-tuning on the critical path.

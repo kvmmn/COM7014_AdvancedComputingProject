@@ -1,5 +1,12 @@
 # Public Changelog
 
+## 2026-10-16
+
+- Audited the provisional foundation-model and classical pools against the October 2026 GIFT-Eval, TIME and fev-bench zero-shot Pareto front.
+- Added `Timestral` (Mistral AI, 28M/209M; DHF patch-transformer, CPU-native, Modified MIT), `TiRex-2-Zeroshot` (NX-AI, 82.5M; xLSTM) and `FlowState-r1.1` (IBM Research, 18.5M; state-space model, Apache-2.0) alongside `Chronos-2` and `TimesFM-2.5`.
+- Added `MSTL` (multi-seasonal energy) and `ADIDA` (sparse demand aggregation) to the classical fallback, and moved `MOIRAI` to reserve (`Moirai-2.0` not zero-shot on GIFT-Eval and flagged on fev-bench; `Moirai-1.x` CC-BY-NC-4.0).
+- Updated `index.html`, `TOPIC.md`, and `PROJECT_BRAIN/PUBLIC/STATUS.md` with a concise summary of added and replaced models.
+
 ## 2026-10-08
 
 - Merged the two HTML briefings into one page, rebuilt around a single thesis: routing exists; a router whose confidence can be checked does not.

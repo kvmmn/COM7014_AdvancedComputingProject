@@ -335,7 +335,7 @@
       <span class="pill on"><i></i>Dataset search complete</span>
       <span class="pill"><i></i>Licence and overlap checks open</span>
       <span class="pill"><i></i>No data downloaded · no models run</span>
-      <span class="pill"><i></i>Updated 8 October 2026</span>
+      <span class="pill"><i></i>Updated 16 October 2026</span>
     </div>
     <div class="phases" aria-label="Project phases: M1 in progress, 2 of 5 steps done">
       <div class="ph"><div class="track"><i style="width:40%"></i></div><b>M1 · Topic, data and proposal<em>Now</em></b><span>Define the problem, choose the datasets, settle the title, gain proposal and ethics approval.</span>
@@ -376,7 +376,7 @@
   <details>
     <summary>Terms used on this page</summary>
     <div class="dbody"><table class="t"><tbody>
-      <tr><td>Foundation model (FM)</td><td>A pretrained time-series model used without further training (zero-shot), such as Chronos-2.</td></tr>
+      <tr><td>Foundation model (FM)</td><td>A pretrained time-series model used without further training (zero-shot), such as Timestral or Chronos-2.</td></tr>
       <tr><td>Classical fallback</td><td>Seasonal Naive, ETS, ARIMA and Theta, plus Croston, SBA and TSB on demand series.</td></tr>
       <tr><td>Router</td><td>A small model that decides, per series, whether to trust the FM, and how confident it is.</td></tr>
       <tr><td>Calibrated</td><td>Decisions made at 80% confidence are right about 80% of the time.</td></tr>
@@ -686,10 +686,11 @@
     <summary>Models, scorecards and rules</summary>
     <div class="dbody">
       <div class="pool">
-        <div><div class="h">Foundation models · provisional</div><div class="chips"><span class="chip fm">Chronos-2</span><span class="chip fm">TimesFM-2.5</span><span class="chip fm">MOIRAI</span></div></div>
-        <div><div class="h">Classical fallback</div><div class="chips"><span class="chip">Seasonal Naive</span><span class="chip">ETS</span><span class="chip">ARIMA</span><span class="chip">Theta</span><span class="chip">Croston<sup>*</sup></span><span class="chip">SBA<sup>*</sup></span><span class="chip">TSB<sup>*</sup></span></div></div>
-        <div><div class="h">Reference baselines · not routed</div><div class="chips"><span class="chip dim">LightGBM (global)</span><span class="chip dim">Always FM</span><span class="chip dim">Always classical</span><span class="chip dim">FFORMS-style selector</span><span class="chip dim">Syntetos–Boylan rule</span></div></div>
+        <div><div class="h">Foundation models · provisional (zero-shot, CPU-feasible)</div><div class="chips"><span class="chip fm">Timestral (28M / 209M)</span><span class="chip fm">Chronos-2 (120M)</span><span class="chip fm">TiRex-2-Zeroshot (82.5M)</span><span class="chip fm">FlowState-r1.1 (18.5M)</span><span class="chip fm">TimesFM-2.5 (200M)</span></div></div>
+        <div><div class="h">Classical fallback</div><div class="chips"><span class="chip">Seasonal Naive</span><span class="chip">AutoETS</span><span class="chip">AutoARIMA</span><span class="chip">AutoTheta</span><span class="chip">MSTL</span><span class="chip">Croston<sup>*</sup></span><span class="chip">SBA<sup>*</sup></span><span class="chip">TSB<sup>*</sup></span><span class="chip">ADIDA<sup>*</sup></span></div></div>
+        <div><div class="h">Reference baselines · not routed</div><div class="chips"><span class="chip dim">LightGBM (global)</span><span class="chip dim">N-HiTS / PatchTST</span><span class="chip dim">Always FM</span><span class="chip dim">Always classical</span><span class="chip dim">FFORMS-style selector</span><span class="chip dim">Syntetos–Boylan rule</span></div></div>
       </div>
+      <p class="note"><strong>16 Oct 2026 pool update:</strong> <b>Added</b> <code>Timestral</code> (Mistral AI; #1 zero-shot on GIFT-Eval/TIME/fev-bench, CPU-native, Modified MIT), <code>TiRex-2-Zeroshot</code> (xLSTM recurrent architecture) and <code>FlowState-r1.1</code> (State-Space Model, Apache-2.0) to span four distinct FM architectures across the size–accuracy Pareto front, plus <code>MSTL</code> (multi-seasonal energy) and <code>ADIDA*</code> (temporal aggregation for sparse demand). <b>Replaced / moved to reserve:</b> <code>MOIRAI</code> moved out of the primary pool because <code>Moirai-2.0</code> is not zero-shot on GIFT-Eval and carries fev-bench leakage flags (<code>Moirai-1.x</code> is also CC-BY-NC-4.0); <code>Chronos-T5</code>, <code>TimesFM 1.0/2.0</code>, <code>TTM R1/R2</code> and <code>Toto-2.0</code> remain excluded due to GIFT-Eval train/test overlap.</p>
       <p class="note">* Demand series only. The router uses one-vs-all classifiers for the probability that each choice is correct; post-hoc calibration is an ablation.</p>
       <div class="scores">
         <div><b>Accuracy</b><span>Per-series MASE; CRPS or quantile loss where available</span></div>
