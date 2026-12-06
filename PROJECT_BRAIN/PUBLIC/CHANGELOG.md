@@ -1,5 +1,11 @@
 # Public Changelog
 
+## 2026-12-06
+
+- Expanded canonical `index.html` into the complete M1 research and project-plan hub (adding Section 08 Plan with the project aim, six SMART objectives, responsive 12-week HTML/CSS Gantt schedule with five hard gates, 6-week Minimum Viable Corpus contingency, Hybrid CRISP-DM + Agile lifecycle, secondary-data governance summary, V2 model-by-dataset leakage classification, and collapsible 27-reference AU Harvard bibliography).
+- Updated `#tests` baseline chip list in `index.html` to include `Context parroting` alongside `LightGBM (global)`, `N-HiTS / PatchTST`, `Always FM`, `Always classical`, `FFORMS-style selector`, and `Syntetos–Boylan rule`.
+- Synchronised `TOPIC.md`, `README.md`, and `PROJECT_BRAIN/PUBLIC/STATUS.md` with the 12-week schedule, SMART objectives, development methodology, and publication-safe M1 status; confirmed no dataset has been downloaded and no model has been run.
+
 ## 2026-10-16
 
 - Audited the provisional foundation-model and classical pools against the October 2026 GIFT-Eval, TIME and fev-bench zero-shot Pareto front.

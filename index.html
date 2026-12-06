@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="COM7014 M1 research briefing: how the evaluation datasets were searched for and chosen, and the title that follows.">
+<meta name="description" content="COM7014 M1 research and project-plan hub: dataset selection, SMART objectives, development method, data governance, and 12-week schedule.">
 <meta name="color-scheme" content="light">
-<title>COM7014 · M1 Research Briefing</title>
+<title>COM7014 · M1 Research &amp; Project Plan Hub</title>
 <style>
   @font-face { font-family: "Aptos"; src: local("Aptos"), local("Aptos Display"); font-weight: 100 900; }
   :root {
@@ -321,6 +321,35 @@
   .ph li::before { content: "○ "; }
   .ph li.done::before { content: "● "; color: var(--accent); }
   @media (max-width: 640px) { .phases { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* 12-week Gantt schedule */
+  .gantt { margin: 22px 0; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--bg); }
+  .g-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; font-size: 12.5px; color: var(--ink-2); }
+  .g-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .g-legend i { display: inline-block; width: 12px; height: 8px; border-radius: 3px; }
+  .g-row { display: grid; grid-template-columns: 220px 1fr 66px; gap: 6px 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .g-row.head { border-top: 0; padding: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .g-label { color: var(--ink); line-height: 1.3; }
+  .g-label em { font-style: normal; color: var(--muted); font-weight: 650; margin-right: 4px; font-size: 11.5px; }
+  .g-track { position: relative; height: 14px; border-radius: 7px; background: var(--soft); overflow: hidden; }
+  .g-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 5px; }
+  .g-m1 { background: #1b4f72; }
+  .g-m2 { background: #1e8449; }
+  .g-m3 { background: #566573; }
+  .g-span { text-align: right; color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .g-axis { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: 4px; color: var(--muted); font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+  .g-gates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+  .g-gate { padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); font-size: 12.5px; line-height: 1.35; }
+  .g-gate b { display: block; color: var(--accent); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+  .refs-list { margin: 8px 0 6px; padding-left: 0; list-style: none; }
+  .refs-list li { padding: 6px 0 6px 20px; text-indent: -20px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.48; color: var(--ink-2); }
+  .refs-list li:first-child { border-top: 0; }
+  @media (max-width: 640px) {
+    .g-row { grid-template-columns: 1fr auto; gap: 4px 8px; }
+    .g-row.head { display: none; }
+    .g-track { grid-column: 1 / -1; }
+    .g-gates { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -333,13 +362,13 @@
     <p class="dek">Which datasets can answer this question, how they were found and chosen, and what title follows from them.</p>
     <div class="status">
       <span class="pill on"><i></i>Dataset search complete</span>
-      <span class="pill"><i></i>Licence and overlap checks open</span>
+      <span class="pill on"><i></i>Proposal &amp; plan drafted</span>
       <span class="pill"><i></i>No data downloaded · no models run</span>
-      <span class="pill"><i></i>Updated 16 October 2026</span>
+      <span class="pill"><i></i>Updated 6 December 2026</span>
     </div>
-    <div class="phases" aria-label="Project phases: M1 in progress, 2 of 5 steps done">
-      <div class="ph"><div class="track"><i style="width:40%"></i></div><b>M1 · Topic, data and proposal<em>Now</em></b><span>Define the problem, choose the datasets, settle the title, gain proposal and ethics approval.</span>
-        <ul><li class="done">Topic selected</li><li class="done">Dataset search</li><li>Corpus and title decisions</li><li>Licence and overlap checks</li><li>Proposal and ethics approval</li></ul></div>
+    <div class="phases" aria-label="Project phases: M1 in progress, 3 of 5 steps done">
+      <div class="ph"><div class="track"><i style="width:60%"></i></div><b>M1 · Topic, data and proposal<em>Now</em></b><span>Define the problem, choose the datasets, settle the title, prepare proposal, DMP and schedule.</span>
+        <ul><li class="done">Topic selected</li><li class="done">Dataset search</li><li class="done">Proposal, DMP and schedule drafted</li><li>Licence and overlap checks</li><li>Proposal and ethics approval</li></ul></div>
       <div class="ph"><div class="track"></div><b>M2 · Models and evaluation</b><span>Build the router, run the models and evaluate, after approval.</span></div>
       <div class="ph"><div class="track"></div><b>M3 · Thesis</b><span>Write up the project and the thesis.</span></div>
     </div>
@@ -347,7 +376,7 @@
 </header>
 
 <div class="navbar"><div class="wrap"><nav aria-label="Sections">
-  <a href="#summary">Summary</a><a href="#problem">Problem</a><a href="#search">Search</a><a href="#papers">Papers</a><a href="#datasets">Datasets</a><a href="#title">Title</a><a href="#tests">Tests</a><a href="#decisions">Decisions</a>
+  <a href="#summary">Summary</a><a href="#problem">Problem</a><a href="#search">Search</a><a href="#papers">Papers</a><a href="#datasets">Datasets</a><a href="#title">Title</a><a href="#tests">Tests</a><a href="#plan">Plan</a><a href="#decisions">Decisions</a>
 </nav></div></div>
 
 <main id="main">
@@ -688,7 +717,7 @@
       <div class="pool">
         <div><div class="h">Foundation models · provisional (zero-shot, CPU-feasible)</div><div class="chips"><span class="chip fm">Timestral (28M / 209M)</span><span class="chip fm">Chronos-2 (120M)</span><span class="chip fm">TiRex-2-Zeroshot (82.5M)</span><span class="chip fm">FlowState-r1.1 (18.5M)</span><span class="chip fm">TimesFM-2.5 (200M)</span></div></div>
         <div><div class="h">Classical fallback</div><div class="chips"><span class="chip">Seasonal Naive</span><span class="chip">AutoETS</span><span class="chip">AutoARIMA</span><span class="chip">AutoTheta</span><span class="chip">MSTL</span><span class="chip">Croston<sup>*</sup></span><span class="chip">SBA<sup>*</sup></span><span class="chip">TSB<sup>*</sup></span><span class="chip">ADIDA<sup>*</sup></span></div></div>
-        <div><div class="h">Reference baselines · not routed</div><div class="chips"><span class="chip dim">LightGBM (global)</span><span class="chip dim">N-HiTS / PatchTST</span><span class="chip dim">Always FM</span><span class="chip dim">Always classical</span><span class="chip dim">FFORMS-style selector</span><span class="chip dim">Syntetos–Boylan rule</span></div></div>
+        <div><div class="h">Reference baselines · not routed</div><div class="chips"><span class="chip dim">LightGBM (global)</span><span class="chip dim">N-HiTS / PatchTST</span><span class="chip dim">Always FM</span><span class="chip dim">Always classical</span><span class="chip dim">FFORMS-style selector</span><span class="chip dim">Syntetos–Boylan rule</span><span class="chip dim">Context parroting</span></div></div>
       </div>
       <p class="note"><strong>16 Oct 2026 pool update:</strong> <b>Added</b> <code>Timestral</code> (Mistral AI; #1 zero-shot on GIFT-Eval/TIME/fev-bench, CPU-native, Modified MIT), <code>TiRex-2-Zeroshot</code> (xLSTM recurrent architecture) and <code>FlowState-r1.1</code> (State-Space Model, Apache-2.0) to span four distinct FM architectures across the size–accuracy Pareto front, plus <code>MSTL</code> (multi-seasonal energy) and <code>ADIDA*</code> (temporal aggregation for sparse demand). <b>Replaced / moved to reserve:</b> <code>MOIRAI</code> moved out of the primary pool because <code>Moirai-2.0</code> is not zero-shot on GIFT-Eval and carries fev-bench leakage flags (<code>Moirai-1.x</code> is also CC-BY-NC-4.0); <code>Chronos-T5</code>, <code>TimesFM 1.0/2.0</code>, <code>TTM R1/R2</code> and <code>Toto-2.0</code> remain excluded due to GIFT-Eval train/test overlap.</p>
       <p class="note">* Demand series only. The router uses one-vs-all classifiers for the probability that each choice is correct; post-hoc calibration is an ablation.</p>
@@ -742,9 +771,101 @@
   </div>
 </div></section>
 
-<!-- 08 DECISIONS -->
+<!-- 08 PLAN -->
+<section id="plan"><div class="wrap">
+  <div class="label"><b>08</b>Plan</div>
+  <h2>Aim, SMART objectives, development method and 12-week schedule.</h2>
+  <p class="lead">The M1 research synthesis is now translated into an executable project plan: six measurable objectives, a Hybrid CRISP-DM and Agile engineering lifecycle, explicit data-governance controls, and a forward-flowing 12-week schedule anchored to five hard gates.</p>
+
+  <div class="mainq"><span class="h">Project aim</span><p>To design, implement, and critically evaluate a reproducible per-series forecasting reliability toolkit that outputs a calibrated probability that trusting a zero-shot time-series foundation model is the correct choice over a classical or intermittent-demand fallback, enforces validation-calibrated deferral via risk–coverage control, and tests transferability across held-out datasets and an unseen application field under strict leakage and inference-cost accounting.</p></div>
+
+  <h3>SMART objectives (O1 to O6)</h3>
+  <ul class="rules">
+    <li><div><b>O1 · Corpus gates and smoke test (Weeks 1 to 3).</b> Following proposal and ethics approval (Gate 1), verify upstream licences (G2), model-by-dataset overlap (G3), and structural metadata (G4), and run a bounded Apple M3 (16 GB RAM) smoke test to freeze the final checkpoint list, stratified series counts, and routing label rule (Gate 2).</div></li>
+    <li><div><b>O2 · Unified characterisation pipeline (Weeks 3 to 5).</b> Build deterministic data loaders (explicitly separating NN5 missingness from genuine zero demand), a unified zero-shot TSFM and classical/intermittent forecasting interface, a scale-free feature extractor, and Stage 1 rolling-origin runs logging MASE, WQL/CRPS, positive-only sMAPE, and wall-clock latency.</div></li>
+    <li><div><b>O3 · Cross-family router and baselines (Weeks 5 to 6).</b> Train lightweight tabular meta-learners under leave-one-dataset-out (LODO) and energy-excluded splits, benchmarking against always-FM, always-classical, an adapted FFORMS-style selector, a global LightGBM reference forecaster, the fixed Syntetos–Boylan rule, context parroting, and an oracle ceiling.</div></li>
+    <li><div><b>O4 · Calibrated learning-to-defer and transfer (Weeks 6 to 7).</b> Implement one-vs-all calibrated confidence (Verma and Nalisnick, 2022) with Platt and isotonic ablations, fix the deferral threshold on validation folds, and evaluate ECE, Brier score, reliability diagrams, risk–coverage curves, oracle regret, held-out Ausgrid transfer, and RQ4 sparse-demand routing.</div></li>
+    <li><div><b>O5 · Verification and critical evaluation (Weeks 7 to 8).</b> Run automated <code>pytest</code> unit, integration, and tie-margin sensitivity tests, freeze the verified results ledger (Gate 3), and critically evaluate failure modes, leakage limits, compute sustainability, and ethics.</div></li>
+    <li><div><b>O6 · Dissertation report and artefact delivery (Weeks 3 to 12).</b> Draft Project Framing and Fact Finding chapters in parallel during M2 (Weeks 3 to 6), complete Development, Evaluation, and Conclusion upon results freeze for a complete full-draft review at End of Week 8 (Gate 4), integrate formative feedback and AU Harvard formatting across Weeks 9 to 11, and submit the verified 12,000-word portfolio and Python toolkit at End of Week 12 (Gate 5).</div></li>
+  </ul>
+
+  <h3>12-week baseline schedule and gate architecture</h3>
+  <div class="gantt" aria-label="12-week project Gantt schedule across M1, M2, and M3">
+    <div class="g-legend">
+      <span><i class="g-m1"></i>M1 · Authority, ethics &amp; corpus freeze</span>
+      <span><i class="g-m2"></i>M2 · Artefact build, calibration &amp; transfer</span>
+      <span><i class="g-m3"></i>M3 · Writing, review &amp; portfolio submission</span>
+    </div>
+    <div class="g-row head"><div>Task</div><div>Timeline (Weeks 1 to 12)</div><div style="text-align:right">Window</div></div>
+    <div class="g-row"><div class="g-label"><em>T1.1</em>Confirm deadline &amp; submit proposal</div><div class="g-track"><div class="g-bar g-m1" style="left:0%;width:8.3%"></div></div><div class="g-span">W1</div></div>
+    <div class="g-row"><div class="g-label"><em>T1.2</em>Gate G1–G5 licence &amp; overlap audit</div><div class="g-track"><div class="g-bar g-m1" style="left:0%;width:12.5%"></div></div><div class="g-span">W1–W2</div></div>
+    <div class="g-row"><div class="g-label"><em>T1.3</em>Proposal &amp; ethics approval gate</div><div class="g-track"><div class="g-bar g-m1" style="left:8.3%;width:8.4%"></div></div><div class="g-span">W2</div></div>
+    <div class="g-row"><div class="g-label"><em>T2.1</em>M3/16 GB smoke test &amp; corpus freeze</div><div class="g-track"><div class="g-bar g-m2" style="left:16.7%;width:8.3%"></div></div><div class="g-span">W3</div></div>
+    <div class="g-row"><div class="g-label"><em>T2.2</em>Loaders, NN5 zeros &amp; model wrappers</div><div class="g-track"><div class="g-bar g-m2" style="left:20.8%;width:12.5%"></div></div><div class="g-span">W3–W4</div></div>
+    <div class="g-row"><div class="g-label"><em>T2.3</em>Scale-free features &amp; Stage 1 runs</div><div class="g-track"><div class="g-bar g-m2" style="left:26.7%;width:15.0%"></div></div><div class="g-span">W4–W5</div></div>
+    <div class="g-row"><div class="g-label"><em>T2.4</em>Cross-family LODO router &amp; baselines</div><div class="g-track"><div class="g-bar g-m2" style="left:37.5%;width:12.5%"></div></div><div class="g-span">W5–W6</div></div>
+    <div class="g-row"><div class="g-label"><em>T2.5</em>OvA calibration, Ausgrid &amp; RQ4 eval</div><div class="g-track"><div class="g-bar g-m2" style="left:45.8%;width:12.5%"></div></div><div class="g-span">W6–W7</div></div>
+    <div class="g-row"><div class="g-label"><em>T2.6</em><code>pytest</code> suite &amp; results ledger freeze</div><div class="g-track"><div class="g-bar g-m2" style="left:51.7%;width:6.6%"></div></div><div class="g-span">W7</div></div>
+    <div class="g-row"><div class="g-label"><em>T3.1</em>Parallel Framing &amp; Fact Finding drafts</div><div class="g-track"><div class="g-bar g-m3" style="left:20.8%;width:29.2%"></div></div><div class="g-span">W3–W6</div></div>
+    <div class="g-row"><div class="g-label"><em>T3.2</em>Development &amp; Evaluation; full draft</div><div class="g-track"><div class="g-bar g-m3" style="left:54.2%;width:12.5%"></div></div><div class="g-span">W7–W8</div></div>
+    <div class="g-row"><div class="g-label"><em>T3.3</em>Formative feedback &amp; format QA</div><div class="g-track"><div class="g-bar g-m3" style="left:66.7%;width:25.0%"></div></div><div class="g-span">W9–W11</div></div>
+    <div class="g-row"><div class="g-label"><em>T3.4</em>Clean-env check &amp; final submit</div><div class="g-track"><div class="g-bar g-m3" style="left:90.0%;width:10.0%"></div></div><div class="g-span">W11–W12</div></div>
+    <div class="g-row" style="border-top:0;padding-top:2px"><div></div><div class="g-axis"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span></div><div></div></div>
+    <div class="g-gates">
+      <div class="g-gate"><b>Gate 1 · End W2</b>Proposal &amp; ethics approval (before data)</div>
+      <div class="g-gate"><b>Gate 2 · End W3</b>Smoke test &amp; corpus/model freeze</div>
+      <div class="g-gate"><b>Gate 3 · End W7</b>Tests passed &amp; results ledger frozen</div>
+      <div class="g-gate"><b>Gate 4 · End W8</b>Full first draft (1-month review rule)</div>
+      <div class="g-gate"><b>Gate 5 · End W12</b>Final 12k report &amp; artefact submit</div>
+    </div>
+  </div>
+  <p class="note"><strong>Schedule contingency:</strong> Weeks 1 to 12 represent a relative post-approval baseline. If the confirmed submission window is shorter (e.g. a 6-week window), a pre-specified <strong>Minimum Viable Corpus fast-track</strong> (stratified GIFT-Eval + Car Parts + Ausgrid) activates immediately upon ethics approval without changing the research questions or calibration protocol.</p>
+
+  <h3>Development method, leakage classification and data governance</h3>
+  <div class="ground">
+    <div><b>Hybrid CRISP-DM + Agile</b><span>CRISP-DM structures problem framing, leakage auditing, preparation and evaluation; two-week time-boxed Agile sprints deliver tested Python modules against upfront functional, non-functional and CLI usability requirements.</span></div>
+    <div><b>Stage-wise MVP increments</b><span>Pure Waterfall and unstructured exploratory scripts were rejected. Each increment produces a standalone verified output so hardware limits or compressed windows never compromise core findings.</span></div>
+    <div><b>Secondary public data only</b><span>Zero human participants, zero personal data and zero confidential files. Local processing runs on encrypted storage; raw third-party datasets will never be redistributed on GitHub.</span></div>
+    <div><b>Model-by-dataset leakage</b><span>Every checkpoint–dataset pair is tracked separately as <code>benchmark-declared clean</code>, <code>training-corpus verified</code>, or <code>unknown for external dataset</code>; unverified pairs stay out of headline zero-shot claims.</span></div>
+  </div>
+
+  <details>
+    <summary>References (27 verified sources, AU Harvard)</summary>
+    <div class="dbody"><ul class="refs-list">
+      <li>Aksu, T., Woo, G., Liu, J., Liu, X., Liu, C., Savarese, S., Xiong, C. and Sahoo, D. (2024) <em>GIFT-Eval: A Benchmark for General Time Series Forecasting Model Evaluation</em>. arXiv:2410.10393. doi:10.48550/arxiv.2410.10393.</li>
+      <li>Ansari, A.F. et al. (2025) <em>Chronos-2: From Univariate to Universal Forecasting</em>. arXiv:2510.15821.</li>
+      <li>Auer, A. et al. (2025) <em>TiRex: Zero-Shot Forecasting Across Long and Short Horizons</em>. arXiv:2505.23719.</li>
+      <li>Barak, S., Nasiri, M. and Rostamzadeh, M. (2019) <em>Time series model selection with a meta-learning approach; evidence from a pool of forecasting algorithms</em>. arXiv:1908.08489.</li>
+      <li>Cao, D. et al. (2025) <em>Conversational Time Series Foundation Models</em>. arXiv:2512.16022.</li>
+      <li>Croston, J.D. (1972) 'Forecasting and stock control for intermittent demands', <em>Operational Research Quarterly</em>, 23(3), pp. 289-303.</li>
+      <li>Das, A. et al. (2025a) <em>TimesFM 2.5</em>. Google Research.</li>
+      <li>Das, S.S.S. et al. (2025b) <em>Synapse: Adaptive Arbitration of Complementary Expertise in Time Series Foundational Models</em>. arXiv:2511.05460.</li>
+      <li>Dawson, C.W. (2015) <em>Projects in computing and information systems: a student's guide</em>. 3rd edn. Harlow: Pearson.</li>
+      <li>Ganzevoort, R.C. and van Vuuren, J.H. (2023) 'A two-phased cluster-based approach towards ranked forecast-model selection', <em>Machine Learning with Applications</em>, 13, 100482. doi:10.1016/j.mlwa.2023.100482.</li>
+      <li>Garza, A. and Rosillo, M. (2025) <em>TimeCopilot: the GenAI Forecasting Agent</em>. Nixtla.</li>
+      <li>Godahewa, R., Bergmeir, C., Webb, G., Hyndman, R. and Montero-Manso, P. (2021) <em>Monash Time Series Forecasting Archive</em>.</li>
+      <li>Li, Q. et al. (2026) <em>FAME: Forecastability-Aware Mixture of Experts for Heterogeneous Time Series Forecasting</em>. arXiv:2606.08896.</li>
+      <li>Makridakis, S., Spiliotis, E. and Assimakopoulos, V. (2022) 'M5 accuracy competition: Results, findings, and conclusions', <em>International Journal of Forecasting</em>, 38(4), pp. 1346-1364. doi:10.1016/j.ijforecast.2021.11.013.</li>
+      <li>Ning, K., Jiang, Y., Rasul, K., Schneider, A., Nevmyvaka, Y. and Song, D. (2026) <em>TimeRouter: Efficient and Adaptive Routing of Time-Series Foundation Models</em>. arXiv:2606.11625 (ICML 2026 Workshop on AI Forecasting).</li>
+      <li>Rubczynski, M. (2026) <em>When Do Foundation Models Pay Off for Retail Demand Forecasting? A Systematic Review and Cross-Benchmark Meta-Analysis</em>. Zenodo. doi:10.5281/zenodo.21338004.</li>
+      <li>Salesforce AI Research (2025) <em>MoiraiAgent: An Agentic Framework for Context-Aware Time-Series Forecasting</em>.</li>
+      <li>Shi, H.-N. et al. (2025) <em>One-Embedding-Fits-All: Efficient Zero-Shot Time Series Forecasting by a Model Zoo</em>. arXiv:2509.04208.</li>
+      <li>Syntetos, A.A. and Boylan, J.E. (2005) 'The accuracy of intermittent demand estimates', <em>International Journal of Forecasting</em>, 21(2), pp. 303-314.</li>
+      <li>Talagala, T.S., Hyndman, R.J. and Athanasopoulos, G. (2023) 'Meta-learning how to forecast time series', <em>Journal of Forecasting</em>. doi:10.1002/for.2963.</li>
+      <li>Talagala, T.S., Li, F. and Kang, Y. (2022) 'FFORMPP: Feature-based forecast model performance prediction', <em>International Journal of Forecasting</em>. doi:10.1016/j.ijforecast.2021.07.002.</li>
+      <li>Teunter, R.H., Syntetos, A.A. and Babai, M.Z. (2011) 'Intermittent demand: Linking forecasting to inventory obsolescence', <em>European Journal of Operational Research</em>, 214(3), pp. 606-615. doi:10.1016/j.ejor.2011.05.018.</li>
+      <li>TW3Cast (2026) <em>TW3Cast: A Frozen Router of Lightly Fine-Tuned Foundation Models for Time-Series Forecasting on GIFT-Eval</em>. arXiv:2609.28506.</li>
+      <li>Verma, R. and Nalisnick, E. (2022) <em>Calibrated Learning to Defer with One-vs-All Classifiers</em>. ICML, arXiv:2202.03673.</li>
+      <li>Werling, D. et al. (2023) 'Automating Value-Oriented Forecast Model Selection by Meta-learning: Application on a Dispatchable Feeder', in <em>Lecture Notes in Computer Science</em>, vol. 14467. Cham: Springer.</li>
+      <li>Zhang, Q. (2025) <em>Intelligent Routing for Sparse Demand Forecasting: A Comparative Evaluation of Selection Strategies</em>. arXiv:2506.14810.</li>
+      <li>Zhang, Y. and Gilpin, W. (2025) <em>Context parroting: A simple but tough-to-beat baseline for foundation models in scientific machine learning</em>. arXiv:2505.11349. doi:10.48550/arxiv.2505.11349.</li>
+    </ul></div>
+  </details>
+</div></section>
+
+<!-- 09 DECISIONS -->
 <section id="decisions"><div class="wrap">
-  <div class="label"><b>08</b>Decisions</div>
+  <div class="label"><b>09</b>Decisions</div>
   <h2>Decisions to close M1.</h2>
   <ol class="decisions">
     <li><div><b>Corpus</b>GIFT-Eval for breadth; M5, Favorita, Car Parts and NN5 for comparison; Ausgrid as the held-out field; the listed reserves if a gate fails.</div></li>
@@ -760,6 +881,6 @@
 
 </main>
 
-<footer><div class="wrap"><span>COM7014 Advanced Computing Project · M1 research briefing</span><span><a href="research/dataset-discovery-v2-scholar-article-extraction.md">Technical report</a> · <a href="#summary">Back to top</a></span></div></footer>
+<footer><div class="wrap"><span>COM7014 Advanced Computing Project · M1 research &amp; plan hub</span><span><a href="TOPIC.md">Topic spec</a> · <a href="research/dataset-discovery-v2-scholar-article-extraction.md">Technical report</a> · <a href="#summary">Back to top</a></span></div></footer>
 </body>
 </html>

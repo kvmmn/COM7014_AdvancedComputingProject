@@ -1,6 +1,6 @@
 # Working topic
 
-Current path since 2026-09-28. Revised on 2026-10-08 after the dataset discovery, the related-work review and the article-to-dataset extraction. It is the plan to take into supervisor meetings. It is not an approved ARMS proposal, and it is not assessed writing.
+Current path since 2026-09-28. Revised on 2026-10-08 after the dataset discovery, related-work review and article-to-dataset extraction, updated on 2026-10-16 after the Pareto-front model pool audit, and aligned on 2026-12-06 with the rebuilt proposal objectives, development methodology, leakage classification, and 12-week schedule. It is not an approved proposal, and it is not assessed writing.
 
 ## Working title
 
@@ -154,17 +154,26 @@ These stay open for the supervisor. They do not reopen the choice of topic.
 - A proposed title after M1: *When to Trust a Time-Series Foundation Model: Calibrated Per-Series Routing Between Foundation Models and Classical Forecasters*. Any change must also be made in the ethics system.
 - The module brief, the marking rubric, the word budget and the deadline.
 
-## Project staging
+## Project staging and SMART objectives
 
-The supervisor set the phase model (D-018):
+The project uses a three-phase structure (M1, M2, M3) governed by a **Hybrid CRISP-DM and Iterative Time-Boxed Agile** engineering lifecycle, with explicit model-by-dataset leakage tracking (`benchmark-declared clean`, `training-corpus verified`, or `unknown for external dataset`):
 
 | Stage | Content |
 |---|---|
-| M1 | Topic field and quality, leading to the proposal. Includes scientific dataset discovery. |
-| M2 | Models and evaluations, plus implementation. |
-| M3 | Writing the project and the thesis. |
+| M1 | Topic field and quality, scientific dataset discovery, SMART objectives, data governance, and proposal/ethics approval. |
+| M2 | Smoke testing, unified forecasting wrappers, feature extraction, cross-family routing, calibration, transfer evaluation, and verification. |
+| M3 | Critical evaluation, formative chapter reviews, AU Harvard formatting, and final 12,000-word portfolio release. |
 
-The proposal is rebuilt problem-first under M1 (D-016). The current draft is a starting reference only.
+### SMART objectives (O1 to O6) and 12-week baseline schedule
+
+- **O1 (Weeks 1 to 3):** Confirm submission window, obtain proposal and ethics approval (`Gate 1`, End W2), verify Gate G1 to G5 upstream licences and overlap, and run a bounded Apple M3 (16 GB) smoke test to freeze checkpoints, series counts, and routing label rules (`Gate 2`, End W3).
+- **O2 (Weeks 3 to 5):** Implement deterministic data loaders (separating NN5 missingness from genuine zero demand), unified zero-shot TSFM and classical/intermittent wrappers, scale-free feature extraction, and Stage 1 rolling-origin runs logging accuracy and wall-clock latency.
+- **O3 (Weeks 5 to 6):** Train and validate cross-family LODO and energy-excluded tabular meta-learners alongside all external reference baselines (`always-FM`, `always-classical`, adapted `FFORMS`-style, `global LightGBM`, fixed `Syntetos-Boylan`, `context parroting`, `oracle`).
+- **O4 (Weeks 6 to 7):** Implement Verma and Nalisnick (2022) one-vs-all calibration with Platt and isotonic ablations, validation-tuned deferral thresholding, risk–coverage curves, held-out `Ausgrid` transfer, and `RQ4` sparse-demand evaluation.
+- **O5 (Weeks 7 to 8):** Execute automated `pytest` unit, integration, and tie-margin sensitivity tests, freeze the verified results ledger (`Gate 3`, End W7), and complete critical evaluation of failure modes, leakage limits, compute sustainability, and ethics.
+- **O6 (Weeks 3 to 12):** Draft Project Framing and Fact Finding chapters in parallel during M2 (Weeks 3 to 6), complete remaining chapters upon results freeze for a full-draft review at End of Week 8 (`Gate 4`), integrate formative feedback across Weeks 9 to 11, and complete final reproducibility verification and submission at End of Week 12 (`Gate 5`).
+
+*Schedule contingency:* Weeks 1 to 12 are relative post-approval baseline weeks. If a compressed submission window applies, a pre-specified **6-week Minimum Viable Corpus fast-track** (stratified `GIFT-Eval` + `Car Parts` + `Ausgrid`) activates immediately upon approval without altering the research questions or calibration protocol.
 
 ## Hard stops
 
